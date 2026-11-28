@@ -125,19 +125,34 @@ a {
 }
 
 .skip {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip:focus {
   position: fixed;
   left: 16px;
   top: 12px;
   z-index: 30;
-  transform: translateY(-160%);
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
   background: var(--colour-text);
   color: var(--colour-ink);
   padding: 10px 16px;
   font-weight: 500;
-}
-
-.skip:focus {
-  transform: none;
 }
 
 .wrap {
@@ -250,7 +265,7 @@ a {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: 24px;
   align-items: center;
-  width: 100%;
+  min-width: 0;
 }
 
 .hero-copy {
@@ -271,6 +286,7 @@ a {
 
 .hero-visual {
   grid-column: 6 / 13;
+  min-width: 0;
   margin-right: -96px;
 }
 
