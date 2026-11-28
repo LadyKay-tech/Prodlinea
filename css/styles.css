@@ -176,13 +176,21 @@ a {
   display: none !important;
 }
 
-/* Header. Reversed horizontal lock-up on the same green as the file. */
+/* Header. Transparent over the black hero; ink with a hairline once the page moves.
+   The reversed mark is the only supplied dark-ground file, and its field is green,
+   so it sits as a small tile. The off-white-on-ink fold was not supplied as an SVG. */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--green);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-solid {
+  background: var(--ink);
+  border-bottom-color: rgba(241, 237, 228, 0.22);
 }
 
 .header-bar {
@@ -194,15 +202,27 @@ a {
   padding-block: 0.35rem;
 }
 
-.brand {
-  display: flex;
-  line-height: 0;
+.brand,
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--offwhite);
+  text-decoration: none;
 }
 
-.logo-horizontal {
-  width: 148px;
+.brand-name {
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+.logo-mark {
+  width: 48px;
   max-width: none;
   height: auto;
+  display: block;
 }
 
 .nav-toggle {
@@ -249,13 +269,13 @@ a {
 
 .nav-cta {
   padding: 0 0.9rem;
-  background: var(--offwhite);
-  color: var(--green) !important;
+  background: var(--green);
+  color: var(--offwhite) !important;
 }
 
 .nav-cta:hover {
-  background: var(--ink);
-  color: var(--offwhite) !important;
+  background: var(--offwhite);
+  color: var(--green) !important;
 }
 
 /* Hero */
@@ -344,7 +364,8 @@ a {
 }
 
 .offer h3 {
-  margin-top: auto;
+  margin-top: 0;
+  align-self: start;
 }
 
 .text-link {
@@ -502,11 +523,12 @@ a {
   font-weight: 500;
 }
 
-/* Footer. Stacked reversed lock-up, at least 200px, on matching green. */
+/* Footer stays on ink. The mark tile is the same small green accent as the header. */
 
 .site-footer {
-  background: var(--green);
+  background: var(--ink);
   color: var(--offwhite);
+  border-top: 1px solid rgba(241, 237, 228, 0.22);
   padding: clamp(2.5rem, 6vw, 4rem) 0;
 }
 
@@ -517,16 +539,7 @@ a {
 }
 
 .footer-brand {
-  display: flex;
-  line-height: 0;
-  justify-content: flex-start;
-}
-
-.logo-stacked {
-  width: 220px;
-  max-width: none;
-  height: auto;
-  background: var(--green);
+  align-self: start;
 }
 
 .footer-role,
@@ -618,14 +631,6 @@ a {
 }
 
 @media (min-width: 720px) {
-  .logo-horizontal {
-    width: 188px;
-  }
-
-  .logo-stacked {
-    width: 280px;
-  }
-
   .footer-grid {
     grid-template-columns: auto 1fr;
     gap: 3rem;
@@ -698,12 +703,23 @@ a {
 @media (min-width: 960px) {
   .offer-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-rows: auto auto auto auto;
+    column-gap: 2rem;
   }
 
   .offer {
-    min-height: 24rem;
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    min-height: 0;
     padding-right: 1.5rem;
+    align-content: start;
+  }
+
+  .offer h3,
+  .offer p,
+  .offer .text-link {
+    align-self: start;
   }
 
   .process {
@@ -750,8 +766,7 @@ a {
     border: 1px solid ButtonText;
   }
 
-  .logo-stacked,
-  .logo-horizontal {
+  .logo-mark {
     background: transparent;
   }
 }

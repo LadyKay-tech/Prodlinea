@@ -89,11 +89,11 @@ The files in `assets/logo/` are the official lock-ups. Use them as supplied. Do 
 | File | Use |
 | --- | --- |
 | `prodlinea-horizontal-full-colour.svg` | Horizontal lock-up for an off-white background. At least 120px wide. |
-| `prodlinea-horizontal-reversed-green.svg` | Header. The header is deep green so this file sits flush. At least 120px wide. |
+| `prodlinea-horizontal-reversed-green.svg` | Horizontal lock-up on a deep green ground. Its field is green, so it is not used in the ink header. At least 120px wide. |
 | `prodlinea-stacked-tagline-full-colour.svg` | Stacked lock-up for an off-white background, only at 200px wide or more. |
-| `prodlinea-stacked-tagline-reversed-green.svg` | Footer, on deep green, at 220px on small screens and 280px on large screens. |
+| `prodlinea-stacked-tagline-reversed-green.svg` | Stacked lock-up on a deep green ground, only at 200px wide or more. |
 | `prodlinea-mark-full-colour.svg` | Mark for light backgrounds. |
-| `prodlinea-mark-reversed-green.svg` | Mark on deep green. Used for the favicon. |
+| `prodlinea-mark-reversed-green.svg` | Mark on deep green. Favicon, and a small green tile in the header and footer. The supplied files do not include an off-white-on-ink mark. |
 
 Below 200px, the stacked lock-up’s tagline is too small. Do not shrink the hero lock-up under that width. The favicon PNGs and `assets/og.png` are rasterisations of these SVG files for browsers and link previews. If a lock-up file is replaced, regenerate those images from the new SVG. Do not redraw them.
 

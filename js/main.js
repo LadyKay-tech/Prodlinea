@@ -16,22 +16,38 @@
     document.body.classList.toggle("nav-open", open);
   }
 
+  var header = document.querySelector(".site-header");
+
+  function paintHeader() {
+    if (!header) {
+      return;
+    }
+    var solid = window.scrollY > 8 || document.body.classList.contains("nav-open");
+    header.classList.toggle("is-solid", solid);
+  }
+
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       setMenu(toggle.getAttribute("aria-expanded") !== "true");
+      paintHeader();
     });
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) {
         setMenu(false);
+        paintHeader();
       }
     });
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         setMenu(false);
+        paintHeader();
         toggle.focus();
       }
     });
   }
+
+  paintHeader();
+  window.addEventListener("scroll", paintHeader, { passive: true });
 
   var year = document.getElementById("copyright-year");
   if (year) {
