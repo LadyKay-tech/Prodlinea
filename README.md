@@ -1,1 +1,103 @@
 # Prodlinea
+
+The public marketing site for Prodlinea, a product studio.
+
+The site is one static page, plus a not-found page. It is plain HTML, CSS and JavaScript, with no server and no third-party scripts. Outfit is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
+## Local preview
+
+Open the site through a local server from the repository root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then visit [http://localhost:8080/](http://localhost:8080/).
+
+## Deployment
+
+The site is deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow runs on every push to `main`. It does not need a build tool. `scripts/prepare_pages.py` copies the site into `_site`, applies the base path, and writes absolute Open Graph and canonical URLs when it knows the public address.
+
+After this is merged:
+
+1. In the repository, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+
+The site is served at `https://prodlinea.com/`.
+
+`_site/` is generated during the workflow and is listed in `.gitignore`.
+
+### Base path and the custom domain
+
+`basePath` in `js/config.js` is `/`. The `CNAME` file at the repository root contains `prodlinea.com`. The Pages workflow copies that file into `_site` and checks it before upload, so the published site stays at the domain root. A GitHub project path is not applied.
+
+## Where to change things
+
+| What | Where |
+| --- | --- |
+| Page copy | `index.html` and `404.html` |
+| Colours | The palette at the top of `css/styles.css` |
+| Contact email, booking link, social links | `js/config.js` |
+| Publishing path | `basePath: "/"` in `js/config.js`, and `CNAME` (`prodlinea.com`) |
+| Logos | `assets/logo/` |
+
+### Contact, booking and social links
+
+All of these live in `js/config.js`. Leave them empty until the real values exist. Do not invent an email address, a booking link, or a social URL.
+
+| Value | Empty behaviour |
+| --- | --- |
+| `bookingUrl` | **Book a consultation** falls through to `contactEmail`, then to the closing section |
+| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a consultation** becomes a mailto link |
+| `xUrl` | The X link is hidden |
+| `linkedinUrl` | The LinkedIn link is omitted |
+
+### Colours
+
+Use only these values:
+
+| Name | Hex |
+| --- | --- |
+| Prodlinea Green | `#0F3D2E` |
+| Off-white | `#F1EDE4` |
+| Sage Grey | `#9AA6A0` |
+| Ink | `#16181B` |
+| Tagline grey (secondary text on off-white) | `#5A5F64` |
+
+The page background is Ink. The hero statement sits on black (`#000000`); that black is not used anywhere else. Deep green and off-white are accents. Sage Grey is muted text on ink, black and green. It is too light for body text on off-white. Tagline grey `#5A5F64` is the secondary text colour when type sits on off-white.
+
+### Logos
+
+The files in `assets/logo/` are the official lock-ups. Use them as supplied. Do not redraw, recolour, stretch or flatten the fold gradient. Do not add a shadow, outline or rotation.
+
+| File | Use |
+| --- | --- |
+| `prodlinea-horizontal-full-colour.svg` | Horizontal lock-up for an off-white background. At least 120px wide. |
+| `prodlinea-horizontal-reversed-green.svg` | Horizontal lock-up whose file includes a green field. |
+| `prodlinea-stacked-tagline-full-colour.svg` | Stacked lock-up for an off-white background, only at 200px wide or more. |
+| `prodlinea-stacked-tagline-reversed-green.svg` | Stacked lock-up whose file includes a green field. |
+| `prodlinea-mark-full-colour.svg` | Mark for light backgrounds. |
+| `prodlinea-mark-reversed-green.svg` | Mark on a green field. |
+| `logo-horizontal-offwhite.svg` | Nav. Transparent, off-white. Shown at 40px high. |
+| `logo-stacked-tagline-offwhite.svg` | Footer. Transparent, off-white, with the product-studio line. Shown at 160px wide. |
+| `logo-mark-offwhite.svg` | Transparent off-white mark. |
+
+The page uses the transparent off-white files. Do not put the green-field SVGs on the green page. Favicons and `assets/og-image.png` are the supplied set. JetBrains Mono (OFL, `assets/fonts/JetBrainsMono-OFL.txt`) is used for labels.
+
+Clear space is already built into each file. Keep that space around the logo.
+
+### Type
+
+Headings and body text use Outfit, with this fallback stack:
+
+```css
+font-family: "Outfit", "Inter", system-ui, sans-serif;
+```
+
+The name in prose is always written “Prodlinea”: one word, capital P.
+
+## TODOs
+
+- Set `contactEmail` and `bookingUrl` in `js/config.js` when they are confirmed.
+- Set `xUrl` and `linkedinUrl` only when the profiles exist.
+- After the first merge, set GitHub Pages to deploy from GitHub Actions. The custom domain file is `CNAME` (`prodlinea.com`).
