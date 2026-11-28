@@ -3,12 +3,12 @@
  *
  * contactEmail
  *   TODO: Confirmed Prodlinea contact address. Do not invent one.
- *   Used when bookingUrl is empty: Book a call becomes a mailto link.
+ *   Used when bookingUrl is empty: Book a consultation becomes a mailto link.
  *
  * bookingUrl
  *   TODO: Confirmed booking URL. Leave empty until it exists.
  *   https:// only. Do not invent a URL.
- *   When this and contactEmail are both empty, Book a call stays an
+ *   When this and contactEmail are both empty, Book a consultation stays an
  *   anchor to the closing section.
  *
  * xUrl

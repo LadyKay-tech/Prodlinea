@@ -62,8 +62,8 @@ All of these live in `js/config.js`. Leave them empty until the real values exis
 
 | Value | Empty behaviour |
 | --- | --- |
-| `bookingUrl` | **Book a call** falls through to `contactEmail`, then to the closing section |
-| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a call** becomes a mailto link |
+| `bookingUrl` | **Book a consultation** falls through to `contactEmail`, then to the closing section |
+| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a consultation** becomes a mailto link |
 | `xUrl` | The X link is hidden |
 | `linkedinUrl` | The LinkedIn link is omitted |
 

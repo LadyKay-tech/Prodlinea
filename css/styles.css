@@ -381,9 +381,7 @@ a {
 }
 
 .copyright {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  margin: 0.35rem 0 0;
   color: var(--sage);
 }
 
