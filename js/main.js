@@ -51,13 +51,21 @@
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return;
-
   var root = document.documentElement;
-  var ease = "cubic-bezier(0.22, 1, 0.36, 1)";
-  root.classList.add("motion");
+  root.classList.remove("no-js");
+  var canReveal = !reduceMotion && "IntersectionObserver" in window;
+  if (canReveal) root.classList.add("js");
 
   var header = document.querySelector(".site-header");
+  if (!canReveal) {
+    window.addEventListener("scroll", function () {
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+    }, { passive: true });
+    if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+    return;
+  }
+
+  var ease = "cubic-bezier(0.22, 1, 0.36, 1)";
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var pointer = { x: 0, y: 0 };
   var smooth = { x: 0, y: 0 };
@@ -163,6 +171,7 @@
   var scrollTicking = false;
   function updateDeck() {
     document.querySelectorAll("[data-deck]").forEach(function (deck) {
+      if (deck.closest(".statement")) return;
       var items = deck.querySelectorAll(".deck-item");
       items.forEach(function (item, index) {
         var face = item.querySelector(".deck-face");
