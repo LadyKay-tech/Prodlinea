@@ -229,6 +229,7 @@ h1 {
 h1 em {
   font-style: italic;
   font-weight: 400;
+  color: var(--colour-accent);
 }
 
 .hero-line {
@@ -329,10 +330,6 @@ h1 em {
   opacity: 1;
 }
 
-.tile-accent::before {
-  background: radial-gradient(160px circle at var(--mx) var(--my), rgba(0, 0, 0, 0.08), transparent 62%);
-}
-
 .kicker {
   color: var(--colour-text-muted);
   font-size: 13px;
@@ -364,22 +361,6 @@ h1 em {
   max-width: 28ch;
   color: var(--colour-text-muted);
   line-height: 1.5;
-}
-
-.tile-accent {
-  background: var(--colour-accent);
-  color: #000;
-  border-color: var(--colour-accent);
-}
-
-.tile-accent .kicker,
-.tile-accent p:last-child {
-  color: #3c3a36;
-}
-
-.tile-accent .art svg rect[fill="#1c1c1c"],
-.tile-accent .art svg rect[fill="#262626"] {
-  fill: #111;
 }
 
 .stage {
@@ -449,8 +430,9 @@ h1 em {
 .sheet-light {
   width: min(520px, 88%);
   margin-left: auto;
-  background: var(--colour-accent);
-  color: #000;
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid var(--colour-line);
 }
 
 .contact {
