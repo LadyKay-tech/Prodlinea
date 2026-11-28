@@ -8,10 +8,11 @@
 
 :root {
   --colour-bg: #000000;
-  --colour-text: #e4ddd2;
-  --colour-text-muted: #a39e96;
-  --colour-line: rgba(228, 221, 210, 0.16);
-  --colour-line-strong: rgba(228, 221, 210, 0.4);
+  --colour-text: #ffffff;
+  --colour-text-muted: #8d8d8d;
+  --colour-line: rgba(255, 255, 255, 0.14);
+  --colour-line-strong: rgba(255, 255, 255, 0.4);
+  --colour-accent: #e4ddd2;
   --radius: 999px;
   --content: 1200px;
   color-scheme: dark;
@@ -308,7 +309,7 @@ h1 em {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(160px circle at var(--mx) var(--my), rgba(228, 221, 210, 0.16), transparent 62%);
+  background: radial-gradient(160px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.14), transparent 62%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms ease;
@@ -339,7 +340,7 @@ h1 em {
 }
 
 .art {
-  height: 140px;
+  height: 196px;
   margin-top: 16px;
 }
 
@@ -366,9 +367,9 @@ h1 em {
 }
 
 .tile-accent {
-  background: var(--colour-text);
+  background: var(--colour-accent);
   color: #000;
-  border-color: var(--colour-text);
+  border-color: var(--colour-accent);
 }
 
 .tile-accent .kicker,
@@ -394,7 +395,7 @@ h1 em {
 
 .connector {
   fill: none;
-  stroke: rgba(228, 221, 210, 0.55);
+  stroke: rgba(255, 255, 255, 0.45);
   stroke-width: 1.25;
   stroke-dasharray: 0.035 0.07;
   stroke-linecap: round;
@@ -436,6 +437,7 @@ h1 em {
   line-height: 1.35;
   letter-spacing: -0.02em;
   transform-origin: center top;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .sheet-dark {
@@ -447,7 +449,7 @@ h1 em {
 .sheet-light {
   width: min(520px, 88%);
   margin-left: auto;
-  background: var(--colour-text);
+  background: var(--colour-accent);
   color: #000;
 }
 
@@ -526,39 +528,6 @@ h1 em {
 .home-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: -64px;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(228, 221, 210, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(228, 221, 210, 0.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-  animation: gridshift 48s linear infinite;
-}
-
-@keyframes gridshift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(64px, 64px, 0); }
-}
-
-.spot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 520px;
-  height: 520px;
-  margin: -260px 0 0 -260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(228, 221, 210, 0.055), transparent 68%);
-  pointer-events: none;
-  transform: translate3d(-100vw, -100vh, 0);
-  will-change: transform;
 }
 
 main,
@@ -721,7 +690,6 @@ html.motion .node.is-drawn .dot {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  body::before,
   .dot { animation: none !important; }
   .tile,
   .line,
