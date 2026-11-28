@@ -6,14 +6,15 @@
  *   Used when bookingUrl is empty: Book a consultation becomes a mailto link.
  *
  * bookingUrl
- *   TODO: Confirmed booking URL. Leave empty until it exists.
- *   https:// only. Do not invent a URL.
- *   When this and contactEmail are both empty, Book a consultation stays an
- *   anchor to the closing section.
+ *   Where Book a consultation goes. https:// only.
+ *   Temporarily https://x.com/Prodlinea until a real booking page exists.
+ *   An https URL opens in a new tab with rel="noopener".
+ *   When this and contactEmail are both empty, the button stays an anchor
+ *   to the closing section.
  *
  * xUrl
- *   Prodlinea profile on X. Leave empty to hide the X link.
- *   Do not invent a handle or URL.
+ *   Prodlinea profile on X. https://x.com/Prodlinea.
+ *   Leave empty to hide the X link.
  *
  * linkedinUrl
  *   Prodlinea LinkedIn page. Leave empty and the link is omitted.
@@ -25,8 +26,8 @@
  */
 window.PRODLINEA_CONFIG = {
   contactEmail: "",
-  bookingUrl: "",
-  xUrl: "",
+  bookingUrl: "https://x.com/Prodlinea",
+  xUrl: "https://x.com/Prodlinea",
   linkedinUrl: "",
   basePath: "/"
 };
