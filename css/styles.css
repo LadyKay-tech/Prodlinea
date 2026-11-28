@@ -177,7 +177,7 @@ a {
   align-items: center;
   min-height: calc(100svh - 72px);
   padding: 6vh 0 48px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .hero-grid {
@@ -232,6 +232,17 @@ h1 em {
 
 .section {
   padding: 64px 0;
+}
+
+@media (min-width: 801px) {
+  .hero {
+    min-height: calc(100svh - 138px);
+    padding-bottom: 0;
+  }
+
+  #what {
+    padding-top: 56px;
+  }
 }
 
 .label {
