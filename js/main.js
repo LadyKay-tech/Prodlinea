@@ -11,24 +11,18 @@
   }
 
   var email = typeof config.contactEmail === "string" ? config.contactEmail.trim() : "";
-  var booking = typeof config.bookingUrl === "string" ? config.bookingUrl.trim() : "";
-  var destination = "/#contact";
-  var bookingReady = httpPattern.test(booking);
-
-  if (bookingReady) {
-    destination = booking;
-  } else if (emailPattern.test(email)) {
-    destination = "mailto:" + email;
-  }
+  var xUrl = typeof config.xUrl === "string" ? config.xUrl.trim() : "";
+  var external = httpPattern.test(xUrl) ? xUrl : "https://x.com/Prodlinea";
 
   document.querySelectorAll("[data-booking]").forEach(function (link) {
-    link.setAttribute("href", destination);
-    if (bookingReady) {
-      link.setAttribute("target", "_blank");
-      link.setAttribute("rel", "noopener noreferrer");
-    } else {
+    if (emailPattern.test(email)) {
+      link.setAttribute("href", "mailto:" + email);
       link.removeAttribute("target");
       link.removeAttribute("rel");
+    } else {
+      link.setAttribute("href", external);
+      link.setAttribute("target", "_blank");
+      link.setAttribute("rel", "noopener noreferrer");
     }
   });
 

@@ -3,14 +3,12 @@
  *
  * contactEmail
  *   TODO: Confirmed Prodlinea contact address. Do not invent one.
- *   Used when bookingUrl is empty: Book a consultation becomes a mailto link.
+ *   When this is a valid address, Book a consultation is a mailto link.
+ *   When it is empty, Book a consultation opens https://x.com/Prodlinea
+ *   in a new tab.
  *
  * bookingUrl
- *   Where Book a consultation goes. https:// only.
- *   Temporarily https://x.com/Prodlinea until a real booking page exists.
- *   An https URL opens in a new tab with rel="noopener".
- *   When this and contactEmail are both empty, the button stays an anchor
- *   to the closing section.
+ *   Kept for a future booking page. The button does not use it yet.
  *
  * xUrl
  *   Prodlinea profile on X. https://x.com/Prodlinea.
