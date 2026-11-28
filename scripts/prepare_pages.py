@@ -6,19 +6,19 @@ at the domain root. This script prefixes them when the site is published
 under a path, and writes absolute canonical and social URLs when it knows
 the public address.
 
-Resolution order for the base path:
+The site is published at the domain root (prodlinea.com). Resolution order:
 
-1. A CNAME file, if present. The path is forced to the domain root and the
-   public URL is https://<hostname>. The file is copied into _site. Adding
-   CNAME is the only change required to move off the project-site path.
-2. basePath in js/config.js, when it is not empty.
-3. PAGES_BASE_PATH and PAGES_BASE_URL from actions/configure-pages. This is
-   the GitHub project path, for example /Prodlinea, until a CNAME exists.
+1. A CNAME file, if present. The path is the domain root, the public URL is
+   https://<hostname>, and the file is copied into _site.
+2. basePath in js/config.js. "/" means the domain root and does not fall
+   through to a GitHub project path.
+3. PAGES_BASE_PATH and PAGES_BASE_URL from actions/configure-pages, only when
+   basePath is left empty.
 
 Environment (set by the Pages workflow; optional for a local run):
-  PAGES_BASE_PATH  "" or "/Prodlinea"
-  PAGES_BASE_URL   "" or "https://owner.github.io/Prodlinea"
-  PAGES_ORIGIN     "" or "https://owner.github.io"
+  PAGES_BASE_PATH  path GitHub reports; ignored when CNAME or basePath "/" is set
+  PAGES_BASE_URL   absolute URL GitHub reports
+  PAGES_ORIGIN     origin GitHub reports
 """
 
 from __future__ import annotations
@@ -38,6 +38,7 @@ COPY_FILES = [
     "manifest.json",
     "favicon.ico",
     ".nojekyll",
+    "CNAME",
 ]
 COPY_DIRS = ["css", "js", "assets"]
 
@@ -56,11 +57,17 @@ def normalise_base_path(value: str) -> str:
     return path.rstrip("/")
 
 
-def read_configured_base_path() -> str:
+def read_configured_base_path() -> str | None:
+    """None when unset. An empty string means the domain root ("/")."""
     match = re.search(r'basePath\s*:\s*"([^"]*)"', (ROOT / "js" / "config.js").read_text(encoding="utf-8"))
     if not match:
+        return None
+    raw = match.group(1).strip()
+    if raw == "":
+        return None
+    if raw == "/":
         return ""
-    return normalise_base_path(match.group(1))
+    return normalise_base_path(raw)
 
 
 def read_cname() -> str:
@@ -74,11 +81,16 @@ def read_cname() -> str:
     return ""
 
 
-def resolve_publishing(cname: str, configured: str, env_path: str, env_url: str, origin: str) -> tuple[str, str]:
-    """Return (base_path, base_url). base_url may be empty when the host is unknown."""
+def resolve_publishing(cname: str, configured: str | None, env_path: str, env_url: str, origin: str) -> tuple[str, str]:
+    """Return (base_path, base_url). An empty base_path is the domain root."""
     if cname:
         return "", "https://" + cname.rstrip("/")
-    if configured:
+    if configured is not None:
+        if configured == "":
+            public = origin
+            if not public and env_url and env_path and env_url.endswith(env_path):
+                public = env_url[: -len(env_path)]
+            return "", public
         public = ""
         if origin:
             public = origin.rstrip("/") + configured
@@ -118,7 +130,8 @@ def rewrite_text(text: str, base_path: str, base_url: str) -> str:
     text = ATTR_URL.sub(attr_repl, text)
     text = SRCSET_URL.sub(srcset_repl, text)
     text = JSON_URL.sub(json_repl, text)
-    text = CONFIG_BASE.sub(lambda match: match.group(1) + base_path + match.group(2), text, count=1)
+    published_base = base_path if base_path else "/"
+    text = CONFIG_BASE.sub(lambda match: match.group(1) + published_base + match.group(2), text, count=1)
 
     if base_url:
         origin = base_url.rstrip("/")
@@ -177,7 +190,9 @@ def main() -> None:
         robots += f"\nSitemap: {base_url}/sitemap.xml\n"
         (OUT / "robots.txt").write_text(robots, encoding="utf-8")
 
-    where = "CNAME" if cname else ("config basePath" if configured else "GitHub Pages path")
+    if cname and not (OUT / "CNAME").is_file():
+        raise SystemExit("CNAME was not copied into _site")
+    where = "CNAME" if cname else ("config basePath" if configured is not None else "GitHub Pages path")
     print(f"Prepared {OUT} via {where} (base_path={base_path or '/'}, base_url={base_url or 'unset'})")
 
 

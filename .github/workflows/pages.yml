@@ -35,6 +35,9 @@ jobs:
           PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
         run: python3 scripts/prepare_pages.py
 
+      - name: Confirm the custom domain file
+        run: test "$(tr -d '[:space:]' < _site/CNAME)" = "prodlinea.com"
+
       - name: Upload artefact
         uses: actions/upload-pages-artifact@v3
         with:

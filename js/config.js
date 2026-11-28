@@ -20,17 +20,13 @@
  *   Do not invent a URL.
  *
  * basePath
- *   URL prefix for where the site is published. Leave this as "".
- *   Local preview uses the domain root. On GitHub Pages the deploy script
- *   uses the project path GitHub reports (for example /Prodlinea).
- *   Set a path such as "/preview" only for a host GitHub does not report.
- *   A CNAME file overrides this and publishes at the domain root.
- *   Do not add a CNAME until the domain is confirmed.
+ *   URL prefix for where the site is published. "/" is the domain root
+ *   at prodlinea.com. Do not set this to a project path such as /Prodlinea.
  */
 window.PRODLINEA_CONFIG = {
   contactEmail: "",
   bookingUrl: "",
   xUrl: "",
   linkedinUrl: "",
-  basePath: ""
+  basePath: "/"
 };

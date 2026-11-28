@@ -23,28 +23,13 @@ After this is merged:
 1. In the repository, open **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
-Until a custom domain is connected, this repository is published at `https://ladykay-tech.github.io/Prodlinea/`.
+The site is served at `https://prodlinea.com/`.
 
 `_site/` is generated during the workflow and is listed in `.gitignore`.
 
-### Base path and a custom domain
+### Base path and the custom domain
 
-`basePath` in `js/config.js` is the publishing prefix. Leave it as `""`.
-
-| How the site is published | Base path used |
-| --- | --- |
-| Local preview | Domain root (`""`) |
-| GitHub project site, no `CNAME` | The path GitHub reports, for example `/Prodlinea` |
-| `basePath` set to a prefix such as `/preview` | That prefix, for a host GitHub does not describe |
-| A `CNAME` file is present | Domain root, whatever `basePath` says |
-
-The custom domain is not confirmed, so do not add a `CNAME` yet. When it is, add one file named `CNAME` at the repository root, containing only the hostname:
-
-```text
-www.example.com
-```
-
-The next deploy copies that file and publishes every URL at the domain root. No other change is required. Do not also edit `basePath`.
+`basePath` in `js/config.js` is `/`. The `CNAME` file at the repository root contains `prodlinea.com`. The Pages workflow copies that file into `_site` and checks it before upload, so the published site stays at the domain root. A GitHub project path is not applied.
 
 ## Where to change things
 
@@ -53,7 +38,7 @@ The next deploy copies that file and publishes every URL at the domain root. No 
 | Page copy | `index.html` and `404.html` |
 | Colours | The palette at the top of `css/styles.css` |
 | Contact email, booking link, social links | `js/config.js` |
-| Publishing path | `basePath` in `js/config.js`, or a `CNAME` file for a custom domain |
+| Publishing path | `basePath: "/"` in `js/config.js`, and `CNAME` (`prodlinea.com`) |
 | Logos | `assets/logo/` |
 
 ### Contact, booking and social links
@@ -115,5 +100,4 @@ The name in prose is always written “Prodlinea”: one word, capital P.
 
 - Set `contactEmail` and `bookingUrl` in `js/config.js` when they are confirmed.
 - Set `xUrl` and `linkedinUrl` only when the profiles exist.
-- When a custom domain is confirmed, add a `CNAME` file and nothing else. Do not add it before then.
-- After the first merge, set GitHub Pages to deploy from GitHub Actions.
+- After the first merge, set GitHub Pages to deploy from GitHub Actions. The custom domain file is `CNAME` (`prodlinea.com`).
