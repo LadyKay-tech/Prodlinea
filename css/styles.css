@@ -64,7 +64,8 @@ img {
 
 p,
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
 }
 
@@ -145,6 +146,7 @@ a {
 
 .lede,
 .intro,
+.stages h3,
 .stages p,
 .fits-copy p {
   color: var(--offwhite);
@@ -319,13 +321,12 @@ a {
   line-height: 1;
 }
 
-.price {
-  margin-top: 2rem;
-  max-width: 40rem;
-  font-size: clamp(1.2rem, 1rem + 0.5vw, 1.5rem);
+.stages h3 {
+  margin-bottom: 0.65rem;
+  font-size: clamp(1.35rem, 1.05rem + 0.7vw, 1.85rem);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .fits {
