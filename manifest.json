@@ -3,8 +3,8 @@
   "short_name": "Prodlinea",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F1EDE4",
-  "theme_color": "#0F3D2E",
+  "background_color": "#16181B",
+  "theme_color": "#16181B",
   "icons": [
     {
       "src": "/assets/favicon-32.png",

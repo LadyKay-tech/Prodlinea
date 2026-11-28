@@ -6,7 +6,7 @@ The site is one static page, plus a not-found page. It is plain HTML, CSS and Ja
 
 ## Local preview
 
-Asset paths are root-relative, so open the site through a local server from the repository root:
+Open the site through a local server from the repository root:
 
 ```bash
 python3 -m http.server 8080
@@ -16,16 +16,35 @@ Then visit [http://localhost:8080/](http://localhost:8080/).
 
 ## Deployment
 
-The site is deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow runs on every push to `main`. It does not need a build tool. `scripts/prepare_pages.py` copies the site into `_site` and, when GitHub reports a project-site subpath, prefixes that subpath onto root-relative URLs. It also writes absolute Open Graph and canonical URLs from the Pages address.
+The site is deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). The workflow runs on every push to `main`. It does not need a build tool. `scripts/prepare_pages.py` copies the site into `_site`, applies the base path, and writes absolute Open Graph and canonical URLs when it knows the public address.
 
 After this is merged:
 
 1. In the repository, open **Settings → Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
-For this repository the project site will be served at `https://ladykay-tech.github.io/Prodlinea/`. Do not add a `CNAME` file. The custom domain is not confirmed.
+Until a custom domain is connected, this repository is published at `https://ladykay-tech.github.io/Prodlinea/`.
 
 `_site/` is generated during the workflow and is listed in `.gitignore`.
+
+### Base path and a custom domain
+
+`basePath` in `js/config.js` is the publishing prefix. Leave it as `""`.
+
+| How the site is published | Base path used |
+| --- | --- |
+| Local preview | Domain root (`""`) |
+| GitHub project site, no `CNAME` | The path GitHub reports, for example `/Prodlinea` |
+| `basePath` set to a prefix such as `/preview` | That prefix, for a host GitHub does not describe |
+| A `CNAME` file is present | Domain root, whatever `basePath` says |
+
+The custom domain is not confirmed, so do not add a `CNAME` yet. When it is, add one file named `CNAME` at the repository root, containing only the hostname:
+
+```text
+www.example.com
+```
+
+The next deploy copies that file and publishes every URL at the domain root. No other change is required. Do not also edit `basePath`.
 
 ## Where to change things
 
@@ -33,14 +52,21 @@ For this repository the project site will be served at `https://ladykay-tech.git
 | --- | --- |
 | Page copy | `index.html` and `404.html` |
 | Colours | The palette at the top of `css/styles.css` |
-| Contact email | `contactEmail` in `js/config.js` |
+| Contact email, booking link, speed figure, social links | `js/config.js` |
+| Publishing path | `basePath` in `js/config.js`, or a `CNAME` file for a custom domain |
 | Logos | `assets/logo/` |
 
-### Contact email
+### Contact, booking and social links
 
-`js/config.js` holds a single value, `contactEmail`. It is intentionally empty.
+All of these live in `js/config.js`. Leave them empty until the real values exist. Do not invent an email address, a booking link, a speed figure, or a social URL.
 
-**TODO:** replace that empty string with the confirmed Prodlinea contact address. Do not invent one. Until it is a valid address, the contact section says the address has not been confirmed yet. When it is set, the page shows the address and a `mailto` link.
+| Value | Empty behaviour |
+| --- | --- |
+| `bookingUrl` | **Book a discovery call** and **Pitch us your startup** fall through to the email, then to the contact section |
+| `contactEmail` | When `bookingUrl` is empty and this is a valid address, those links become `mailto` links and the address is shown. While it is empty, the contact section says “Email details coming soon.” |
+| `speedFigure` | **TODO.** Founder-approved speed figure. The public line has no number until this is set |
+| `xUrl` | The X link is hidden |
+| `linkedinUrl` | The footer says “LinkedIn coming soon” |
 
 ### Colours
 
@@ -54,7 +80,7 @@ Use only these values:
 | Ink | `#16181B` |
 | Tagline grey (secondary text on off-white) | `#5A5F64` |
 
-Sage Grey is for the fold, for rules, and for short labels on green or ink. It is too light for body text on off-white. Secondary text on off-white uses the tagline grey.
+The page background is Ink. The hero statement sits on black (`#000000`); that black is not used anywhere else. Deep green and off-white are accents. Sage Grey is muted text on ink, black and green. It is too light for body text on off-white. Tagline grey `#5A5F64` is the secondary text colour when type sits on off-white.
 
 ### Logos
 
@@ -62,10 +88,10 @@ The files in `assets/logo/` are the official lock-ups. Use them as supplied. Do 
 
 | File | Use |
 | --- | --- |
-| `prodlinea-horizontal-full-colour.svg` | Header, on the off-white bar. At least 120px wide. |
-| `prodlinea-horizontal-reversed-green.svg` | Same lock-up for a deep green background. |
-| `prodlinea-stacked-tagline-full-colour.svg` | Primary stacked lock-up for an off-white background, only at 200px wide or more. |
-| `prodlinea-stacked-tagline-reversed-green.svg` | Primary stacked lock-up on deep green. Used in the hero, at 240px on small screens and 300px on large screens. |
+| `prodlinea-horizontal-full-colour.svg` | Horizontal lock-up for an off-white background. At least 120px wide. |
+| `prodlinea-horizontal-reversed-green.svg` | Header. The header is deep green so this file sits flush. At least 120px wide. |
+| `prodlinea-stacked-tagline-full-colour.svg` | Stacked lock-up for an off-white background, only at 200px wide or more. |
+| `prodlinea-stacked-tagline-reversed-green.svg` | Footer, on deep green, at 220px on small screens and 280px on large screens. |
 | `prodlinea-mark-full-colour.svg` | Mark for light backgrounds. |
 | `prodlinea-mark-reversed-green.svg` | Mark on deep green. Used for the favicon. |
 
@@ -85,6 +111,8 @@ The name in prose is always written “Prodlinea”: one word, capital P.
 
 ## TODOs
 
-- Set `contactEmail` in `js/config.js` when the address is confirmed.
-- Do not add a `CNAME` until a custom domain is confirmed.
+- Set `contactEmail` and `bookingUrl` in `js/config.js` when they are confirmed.
+- Set `speedFigure` only when the Founder approves a figure. Do not invent one.
+- Set `xUrl` and `linkedinUrl` only when the profiles exist.
+- When a custom domain is confirmed, add a `CNAME` file and nothing else. Do not add it before then.
 - After the first merge, set GitHub Pages to deploy from GitHub Actions.
