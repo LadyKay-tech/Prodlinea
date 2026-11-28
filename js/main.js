@@ -139,7 +139,7 @@
           });
         }
       });
-    }, { threshold: 0.2 });
+    }, { rootMargin: "0px 0px 12% 0px", threshold: 0.01 });
     document.querySelectorAll(".reveal").forEach(function (el) {
       if (!el.classList.contains("is-in")) observer.observe(el);
     });
@@ -163,6 +163,30 @@
 
   var scrollItems = document.querySelectorAll("[data-scroll]");
   var scrollTicking = false;
+  function updateDeck() {
+    document.querySelectorAll("[data-deck]").forEach(function (deck) {
+      var items = deck.querySelectorAll(".deck-item");
+      items.forEach(function (item, index) {
+        var face = item.querySelector(".deck-face");
+        var next = items[index + 1];
+        if (!face) return;
+        if (!next) {
+          face.style.transform = "none";
+          face.style.opacity = "1";
+          return;
+        }
+        var currentTop = item.getBoundingClientRect().top;
+        var nextTop = next.getBoundingClientRect().top;
+        var travel = Math.max(face.offsetHeight * 0.85, 1);
+        var progress = 1 - Math.min(1, Math.max(0, (nextTop - currentTop) / travel));
+        var scale = 1 - progress * 0.06;
+        if (scale < 0.94) scale = 0.94;
+        var fade = 1 - progress * 0.18;
+        face.style.transform = "scale(" + scale.toFixed(3) + ")";
+        face.style.opacity = fade.toFixed(3);
+      });
+    });
+  }
   function onScroll() {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
     scrollItems.forEach(function (el) {
@@ -175,6 +199,7 @@
       el.style.transform = "scale(" + scale.toFixed(3) + ")";
       el.style.opacity = fade.toFixed(3);
     });
+    updateDeck();
     scrollTicking = false;
   }
   window.addEventListener("scroll", function () {

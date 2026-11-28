@@ -406,19 +406,36 @@ h1 em {
   transform-origin: center;
 }
 
-.stack {
-  position: relative;
-  min-height: 280px;
+.offers.deck {
+  display: block;
+}
+
+.deck {
+  padding-bottom: 8vh;
+}
+
+.deck-item {
+  position: sticky;
+  z-index: 1;
+}
+
+.deck-item:nth-child(1) { top: 88px; }
+.deck-item:nth-child(2) { top: 104px; z-index: 2; }
+.deck-item:nth-child(3) { top: 120px; z-index: 3; }
+
+.deck-item + .deck-item {
+  margin-top: 32vh;
 }
 
 .sheet {
-  max-width: 640px;
+  width: min(720px, 100%);
   padding: 36px 32px;
   border-radius: 12px;
   font-size: 28px;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: -0.02em;
+  transform-origin: center top;
 }
 
 .sheet-dark {
@@ -428,10 +445,8 @@ h1 em {
 }
 
 .sheet-light {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  max-width: 460px;
+  width: min(520px, 88%);
+  margin-left: auto;
   background: var(--colour-text);
   color: #000;
 }
@@ -669,8 +684,16 @@ html.motion .node.is-drawn .dot {
     min-height: 0;
   }
 
-  .stack {
-    min-height: 0;
+  .deck {
+    padding-bottom: 4vh;
+  }
+
+  .deck-item:nth-child(1) { top: 68px; }
+  .deck-item:nth-child(2) { top: 80px; }
+  .deck-item:nth-child(3) { top: 92px; }
+
+  .deck-item + .deck-item {
+    margin-top: 18vh;
   }
 
   .sheet {
@@ -678,10 +701,8 @@ html.motion .node.is-drawn .dot {
   }
 
   .sheet-light {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    margin: -28px 16px 0 auto;
+    width: min(100%, 100%);
+    margin-left: 12px;
   }
 
   .contact h2 {
@@ -708,8 +729,16 @@ html.motion .node.is-drawn .dot {
   .reveal,
   .draw,
   .connector,
-  .dot {
+  .dot,
+  .deck-face {
     animation: none !important;
     transition: none !important;
+  }
+
+  .deck-item,
+  .deck-item + .deck-item {
+    position: static;
+    top: auto;
+    margin-top: 16px;
   }
 }
