@@ -264,6 +264,14 @@ h1 em {
   margin-bottom: 28px;
 }
 
+.process-intro {
+  margin: 0 0 28px;
+  max-width: 40em;
+  color: var(--colour-text-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
 .chip {
   padding: 6px 10px;
   border-radius: 4px;
