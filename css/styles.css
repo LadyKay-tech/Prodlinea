@@ -462,6 +462,10 @@ h1 em {
   border: 1px solid var(--colour-line);
 }
 
+.statement .deck {
+  padding-bottom: 0;
+}
+
 .statement .deck-item {
   position: static;
 }
@@ -634,7 +638,6 @@ html.motion .node.is-drawn .dot {
 
   .site-nav {
     width: auto;
-    gap: 0;
   }
 
   .hero {
@@ -736,6 +739,10 @@ html.motion .node.is-drawn .dot {
 }
 
 @media (max-width: 559px) {
+  .site-nav {
+    gap: 0;
+  }
+
   .site-nav a:not(.pill) {
     display: none;
   }
