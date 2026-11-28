@@ -58,7 +58,6 @@
   root.classList.add("motion");
 
   var header = document.querySelector(".site-header");
-  var spot = document.querySelector(".spot");
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var pointer = { x: 0, y: 0 };
   var smooth = { x: 0, y: 0 };
@@ -100,7 +99,6 @@
     if (finePointer) {
       smooth.x += (pointer.x - smooth.x) * 0.08;
       smooth.y += (pointer.y - smooth.y) * 0.08;
-      if (spot) spot.style.transform = "translate3d(" + pointer.x + "px," + pointer.y + "px,0)";
     }
     groups.forEach(function (group, index) {
       var local = Math.min(1, Math.max(0, (now - started - index * 80) / 700));
