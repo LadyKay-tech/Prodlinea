@@ -32,12 +32,16 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #000000;
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(228, 221, 210, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(228, 221, 210, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: var(--colour-text);
   font-family: "Outfit", "Inter", system-ui, sans-serif;
   font-size: 18px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.6;
   font-synthesis: none;
 }
 
@@ -117,7 +121,7 @@ a {
   height: 72px;
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.86);
+  background: #000000;
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--colour-line);
 }
@@ -211,7 +215,7 @@ h1 {
   max-width: 12em;
   font-size: clamp(40px, 4.6vw, 72px);
   font-weight: 400;
-  line-height: 1.08;
+  line-height: 1.16;
   letter-spacing: -0.035em;
 }
 
@@ -245,34 +249,65 @@ h1 em {
   }
 }
 
-.label {
-  margin-bottom: 24px;
-  color: var(--colour-text-muted);
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
 }
 
-.offers {
+.chip {
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #1a1c1e;
+  color: var(--colour-text-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.mark {
+  width: 28px;
+  height: auto;
+}
+
+.offers,
+.process {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  align-items: stretch;
 }
 
-.card {
+.process {
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: center;
+}
+
+.tile {
   display: flex;
   flex-direction: column;
-  min-height: 0;
-  padding: 0 0 24px;
+  min-height: 320px;
+  padding: 20px;
   border: 1px solid var(--colour-line);
-  background: #000;
-  overflow: hidden;
+  border-radius: 12px;
+  background: #1a1c1e;
   transition: transform 180ms ease, border-color 180ms ease;
 }
 
+.tile:hover {
+  transform: translateY(-6px);
+  border-color: var(--colour-line-strong);
+}
+
+.kicker {
+  color: var(--colour-text-muted);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
 .art {
-  height: 168px;
-  background: #111;
+  height: 140px;
+  margin-top: 16px;
 }
 
 .art svg {
@@ -281,28 +316,90 @@ h1 em {
   height: 100%;
 }
 
-.card h3,
-.card p:last-child {
-  padding-inline: 24px;
-}
-
-.card h3 {
-  margin-top: 20px;
-  font-size: 26px;
+.tile h3 {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 28px;
   font-weight: 400;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--colour-line-strong);
-}
-
-.card p:last-child {
-  margin-top: 16px;
+.tile p:last-child {
+  margin-top: 10px;
   max-width: 28ch;
   color: var(--colour-text-muted);
+  line-height: 1.5;
+}
+
+.tile-accent {
+  background: var(--colour-text);
+  color: #000;
+  border-color: var(--colour-text);
+}
+
+.tile-accent .kicker,
+.tile-accent p:last-child {
+  color: #3c3a36;
+}
+
+.tile-accent .art svg rect[fill="#1c1c1c"],
+.tile-accent .art svg rect[fill="#262626"] {
+  fill: #111;
+}
+
+.stage {
+  min-height: 240px;
+}
+
+.node {
+  position: relative;
+  height: 0;
+  border-top: 1px dotted rgba(228, 221, 210, 0.55);
+}
+
+.node::before,
+.node::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--colour-text);
+}
+
+.node::before { left: 0; }
+.node::after { right: 0; }
+
+.stack {
+  position: relative;
+  min-height: 280px;
+}
+
+.sheet {
+  max-width: 640px;
+  padding: 36px 32px;
+  border-radius: 12px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.sheet-dark {
+  background: #1a1c1e;
+  color: var(--colour-text-muted);
+  border: 1px solid var(--colour-line);
+}
+
+.sheet-light {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 460px;
+  background: var(--colour-text);
+  color: #000;
 }
 
 .contact {
@@ -435,12 +532,46 @@ h1 em {
     font-size: 38px;
   }
 
-  .offers {
+  .offers,
+  .process {
     grid-template-columns: 1fr;
   }
 
-  .card {
+  .node {
+    width: 1px;
+    height: 28px;
+    margin: 4px 0 4px 28px;
+    border-top: 0;
+    border-left: 1px dotted rgba(228, 221, 210, 0.55);
+  }
+
+  .node::before,
+  .node::after {
+    left: -4px;
+    right: auto;
+  }
+
+  .node::before { top: 0; }
+  .node::after { top: auto; bottom: 0; }
+
+  .tile,
+  .stage {
     min-height: 0;
+  }
+
+  .stack {
+    min-height: 0;
+  }
+
+  .sheet {
+    font-size: 22px;
+  }
+
+  .sheet-light {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: -28px 16px 0 auto;
   }
 
   .contact h2 {

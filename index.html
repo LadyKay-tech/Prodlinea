@@ -108,39 +108,43 @@
 
     <section class="section" id="what" aria-labelledby="what-title">
       <div class="wrap">
-        <h2 class="label" id="what-title">What we do</h2>
+        <div class="section-head">
+          <p class="chip">What we do</p>
+          <img class="mark" src="/assets/logo/logo-mark-offwhite.svg" alt="" width="28" height="30">
+          <p class="chip" id="what-title">What we do</p>
+        </div>
         <div class="offers">
-          <article class="card">
+          <article class="tile tile-accent">
+            <p class="kicker">Service 01.</p>
             <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 320 180">
-                <rect width="320" height="180" fill="#111"/>
-                <rect x="28" y="36" width="170" height="108" rx="10" fill="#1c1c1c" stroke="#3a3a3a"/>
-                <rect x="150" y="58" width="140" height="90" rx="10" fill="#262626" stroke="#4a4a4a"/>
-                <rect x="168" y="76" width="70" height="8" rx="4" fill="#d8c7b0" fill-opacity="0.7"/>
-                <rect x="168" y="94" width="104" height="6" rx="3" fill="#555"/>
+              <svg viewBox="0 0 320 160">
+                <rect x="24" y="28" width="160" height="100" rx="10" fill="#1c1c1c" stroke="#3a3a3a"/>
+                <rect x="140" y="48" width="140" height="84" rx="10" fill="#262626" stroke="#4a4a4a"/>
+                <rect x="158" y="66" width="70" height="8" rx="4" fill="#d8c7b0" fill-opacity="0.75"/>
+                <rect x="158" y="84" width="100" height="6" rx="3" fill="#555"/>
               </svg>
             </div>
             <h3>Product builds</h3>
             <p>We design, build and launch a product for a client.</p>
           </article>
-          <article class="card">
+          <article class="tile">
+            <p class="kicker">Service 02.</p>
             <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 320 180">
-                <rect width="320" height="180" fill="#111"/>
-                <circle cx="118" cy="90" r="46" fill="none" stroke="#4a4a4a"/>
-                <circle cx="176" cy="78" r="38" fill="none" stroke="#d8c7b0" stroke-opacity="0.75"/>
-                <circle cx="200" cy="112" r="28" fill="#1e1e1e" stroke="#5a5a5a"/>
+              <svg viewBox="0 0 320 160">
+                <circle cx="120" cy="80" r="42" fill="none" stroke="#5a5a5a"/>
+                <circle cx="176" cy="70" r="34" fill="none" stroke="#d8c7b0" stroke-opacity="0.75"/>
+                <circle cx="198" cy="102" r="24" fill="#1e1e1e" stroke="#5a5a5a"/>
               </svg>
             </div>
             <h3>Fractional product leadership</h3>
             <p>We lead the product work inside a client's team.</p>
           </article>
-          <article class="card">
+          <article class="tile">
+            <p class="kicker">Service 03.</p>
             <div class="art" aria-hidden="true">
-              <svg viewBox="0 0 320 180">
-                <rect width="320" height="180" fill="#111"/>
-                <path d="M20 140c40-20 50-70 90-70s40 40 80 30 50-60 110-70" fill="none" stroke="#6a6a6a" stroke-width="2"/>
-                <path d="M20 150c50-10 60-40 100-30s50 20 90 0 40-40 90-30" fill="none" stroke="#d8c7b0" stroke-width="2" stroke-opacity="0.8"/>
+              <svg viewBox="0 0 320 160">
+                <path d="M24 120c40-16 48-58 88-58s36 32 76 24 48-48 108-56" fill="none" stroke="#6a6a6a" stroke-width="2"/>
+                <path d="M24 132c48-8 56-32 96-24s48 16 86 0 40-32 90-24" fill="none" stroke="#d8c7b0" stroke-width="2" stroke-opacity="0.8"/>
               </svg>
             </div>
             <h3>Venture studio</h3>
@@ -150,15 +154,45 @@
       </div>
     </section>
 
-    <div class="band" aria-hidden="true">
-      <svg viewBox="0 0 1440 280" preserveAspectRatio="xMidYMid slice">
-        <rect width="1440" height="280" fill="#000"/>
-        <ellipse cx="280" cy="180" rx="340" ry="140" fill="#1a1a1a"/>
-        <ellipse cx="760" cy="120" rx="420" ry="160" fill="#141414"/>
-        <ellipse cx="1180" cy="160" rx="360" ry="150" fill="#222"/>
-        <ellipse cx="860" cy="40" rx="260" ry="90" fill="#d8c7b0" fill-opacity="0.16"/>
-      </svg>
-    </div>
+    <section class="section statement" aria-label="What we do">
+      <div class="wrap stack">
+        <div class="sheet sheet-dark">
+          <p>We take ideas from first sketch to a live product that people pay for, for our clients and for ourselves.</p>
+        </div>
+        <div class="sheet sheet-light">
+          <p>We build them, ship them and back them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="chip">How we work</p>
+          <img class="mark" src="/assets/logo/logo-mark-offwhite.svg" alt="" width="28" height="30">
+          <p class="chip" id="how-title">How we work</p>
+        </div>
+        <div class="process">
+          <article class="tile stage">
+            <p class="kicker">Stage 01.</p>
+            <h3>Validate</h3>
+            <p>We find out if it is worth building.</p>
+          </article>
+          <span class="node" aria-hidden="true"></span>
+          <article class="tile stage">
+            <p class="kicker">Stage 02.</p>
+            <h3>Build</h3>
+            <p>We design it and make it.</p>
+          </article>
+          <span class="node" aria-hidden="true"></span>
+          <article class="tile stage tile-accent">
+            <p class="kicker">Stage 03.</p>
+            <h3>Launch</h3>
+            <p>We put it live and hand it over.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
