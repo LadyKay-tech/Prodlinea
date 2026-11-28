@@ -406,20 +406,25 @@ h1 em {
   transform-origin: center;
 }
 
-.deck-item {
-  position: sticky;
-  top: 96px;
-  z-index: 1;
+.offers.deck {
+  display: block;
 }
 
 .deck {
-  padding-bottom: 28vh;
+  padding-bottom: 8vh;
 }
 
+.deck-item {
+  position: sticky;
+  z-index: 1;
+}
+
+.deck-item:nth-child(1) { top: 88px; }
+.deck-item:nth-child(2) { top: 104px; z-index: 2; }
+.deck-item:nth-child(3) { top: 120px; z-index: 3; }
+
 .deck-item + .deck-item {
-  z-index: 2;
-  top: 116px;
-  margin-top: 26vh;
+  margin-top: 32vh;
 }
 
 .sheet {
@@ -679,18 +684,16 @@ html.motion .node.is-drawn .dot {
     min-height: 0;
   }
 
-  .deck-item,
-  .deck-item + .deck-item {
-    top: 72px;
-  }
-
   .deck {
-    padding-bottom: 8vh;
+    padding-bottom: 4vh;
   }
 
+  .deck-item:nth-child(1) { top: 68px; }
+  .deck-item:nth-child(2) { top: 80px; }
+  .deck-item:nth-child(3) { top: 92px; }
+
   .deck-item + .deck-item {
-    top: 86px;
-    margin-top: 10vh;
+    margin-top: 18vh;
   }
 
   .sheet {
