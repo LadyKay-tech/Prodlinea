@@ -147,7 +147,7 @@ a {
 .intro,
 .stages p,
 .fits-copy p {
-  color: var(--sage);
+  color: var(--offwhite);
 }
 
 .lede,
@@ -373,10 +373,12 @@ a {
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
   margin: 0.35rem 0 0;
-  color: var(--sage);
 }
 
-.social span,
+.social:empty {
+  display: none;
+}
+
 .copyright {
   display: inline-flex;
   align-items: center;
@@ -403,19 +405,23 @@ a {
 
 .not-found p {
   margin-top: 1rem;
-  color: var(--sage);
+  color: var(--offwhite);
 }
 
+/* Copy stays readable with no JS. Motion runs only after .reveal-ready is set. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(1.1rem);
+  html.reveal-ready .reveal.is-inview {
+    animation: rise 0.6s ease;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.75rem);
   }
 
-  .js .reveal.is-inview {
-    opacity: 1;
+  to {
     transform: none;
-    transition: opacity 0.7s ease, transform 0.7s ease;
   }
 }
 

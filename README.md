@@ -65,7 +65,7 @@ All of these live in `js/config.js`. Leave them empty until the real values exis
 | `bookingUrl` | **Book a call** falls through to `contactEmail`, then to the closing section |
 | `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a call** becomes a mailto link |
 | `xUrl` | The X link is hidden |
-| `linkedinUrl` | The footer says “LinkedIn coming soon” |
+| `linkedinUrl` | The LinkedIn link is omitted |
 
 ### Colours
 

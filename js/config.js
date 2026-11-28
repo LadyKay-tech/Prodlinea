@@ -16,7 +16,7 @@
  *   Do not invent a handle or URL.
  *
  * linkedinUrl
- *   Prodlinea LinkedIn page. Leave empty to show "LinkedIn coming soon".
+ *   Prodlinea LinkedIn page. Leave empty and the link is omitted.
  *   Do not invent a URL.
  *
  * basePath
