@@ -88,13 +88,16 @@ The files in `assets/logo/` are the official lock-ups. Use them as supplied. Do 
 | File | Use |
 | --- | --- |
 | `prodlinea-horizontal-full-colour.svg` | Horizontal lock-up for an off-white background. At least 120px wide. |
-| `prodlinea-horizontal-reversed-green.svg` | Horizontal lock-up on a deep green ground. Its field is green, so it is not used in the ink header. At least 120px wide. |
+| `prodlinea-horizontal-reversed-green.svg` | Horizontal lock-up whose file includes a green field. |
 | `prodlinea-stacked-tagline-full-colour.svg` | Stacked lock-up for an off-white background, only at 200px wide or more. |
-| `prodlinea-stacked-tagline-reversed-green.svg` | Stacked lock-up on a deep green ground, only at 200px wide or more. |
+| `prodlinea-stacked-tagline-reversed-green.svg` | Stacked lock-up whose file includes a green field. |
 | `prodlinea-mark-full-colour.svg` | Mark for light backgrounds. |
-| `prodlinea-mark-reversed-green.svg` | Mark on deep green. Favicon, and a small green tile in the header and footer. The supplied files do not include an off-white-on-ink mark. |
+| `prodlinea-mark-reversed-green.svg` | Mark on a green field. |
+| `logo-horizontal-offwhite.svg` | Nav. Transparent, off-white. Shown at 40px high. |
+| `logo-stacked-tagline-offwhite.svg` | Footer. Transparent, off-white, with the product-studio line. Shown at 160px wide. |
+| `logo-mark-offwhite.svg` | Transparent off-white mark. |
 
-Below 200px, the stacked lock-up’s tagline is too small. Do not shrink the hero lock-up under that width. The favicon PNGs and `assets/og.png` are rasterisations of these SVG files for browsers and link previews. If a lock-up file is replaced, regenerate those images from the new SVG. Do not redraw them.
+The page uses the transparent off-white files. Do not put the green-field SVGs on the green page. Favicons and `assets/og-image.png` are the supplied set. JetBrains Mono (OFL, `assets/fonts/JetBrainsMono-OFL.txt`) is used for labels.
 
 Clear space is already built into each file. Keep that space around the logo.
 

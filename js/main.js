@@ -3,51 +3,6 @@
   var emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
   var httpPattern = /^https?:\/\/[^\s]+$/i;
 
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  var header = document.querySelector(".site-header");
-
-  function setMenu(open) {
-    if (!toggle || !nav) {
-      return;
-    }
-    nav.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.textContent = open ? "Close" : "Menu";
-    document.body.classList.toggle("nav-open", open);
-  }
-
-  function paintHeader() {
-    if (!header) {
-      return;
-    }
-    var solid = window.scrollY > 8 || document.body.classList.contains("nav-open");
-    header.classList.toggle("is-solid", solid);
-  }
-
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      setMenu(toggle.getAttribute("aria-expanded") !== "true");
-      paintHeader();
-    });
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) {
-        setMenu(false);
-        paintHeader();
-      }
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setMenu(false);
-        paintHeader();
-        toggle.focus();
-      }
-    });
-  }
-
-  paintHeader();
-  window.addEventListener("scroll", paintHeader, { passive: true });
-
   var year = document.getElementById("copyright-year");
   if (year) {
     var current = String(new Date().getFullYear());
@@ -102,8 +57,6 @@
   }
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
   if (!reduceMotion && "IntersectionObserver" in window) {
     var reveals = document.querySelectorAll(".reveal");
     if (reveals.length) {
@@ -115,103 +68,10 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.15 });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.2 });
       reveals.forEach(function (item) {
         observer.observe(item);
       });
     }
-  }
-
-  var label = document.querySelector(".cursor-label");
-  if (label && finePointer && !reduceMotion) {
-    var lx = 0;
-    var ly = 0;
-    var cx = 0;
-    var cy = 0;
-    var labelRunning = false;
-
-    function moveLabel() {
-      cx += (lx - cx) * 0.22;
-      cy += (ly - cy) * 0.22;
-      label.style.transform = "translate(" + cx + "px, " + cy + "px)";
-      if (Math.abs(lx - cx) > 0.5 || Math.abs(ly - cy) > 0.5) {
-        window.requestAnimationFrame(moveLabel);
-      } else {
-        labelRunning = false;
-      }
-    }
-
-    window.addEventListener("pointermove", function (event) {
-      lx = event.clientX + 18;
-      ly = event.clientY + 18;
-      if (!labelRunning) {
-        labelRunning = true;
-        window.requestAnimationFrame(moveLabel);
-      }
-    }, { passive: true });
-
-    document.addEventListener("pointerover", function (event) {
-      var target = event.target.closest("a, button");
-      if (!target) {
-        label.hidden = true;
-        return;
-      }
-      label.textContent = target.getAttribute("data-cursor") || "Open";
-      label.hidden = false;
-    });
-
-    document.addEventListener("pointerout", function (event) {
-      var target = event.target.closest("a, button");
-      if (target && !target.contains(event.relatedTarget)) {
-        label.hidden = true;
-      }
-    });
-  }
-
-  if (!reduceMotion && finePointer) {
-    var targetY = window.scrollY;
-    var currentY = window.scrollY;
-    var scrolling = false;
-    var fromWheel = false;
-
-    function maxScroll() {
-      return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    }
-
-    function smoothStep() {
-      currentY += (targetY - currentY) * 0.16;
-      if (Math.abs(targetY - currentY) < 0.6) {
-        currentY = targetY;
-        fromWheel = true;
-        window.scrollTo(0, currentY);
-        fromWheel = false;
-        scrolling = false;
-        return;
-      }
-      fromWheel = true;
-      window.scrollTo(0, currentY);
-      fromWheel = false;
-      window.requestAnimationFrame(smoothStep);
-    }
-
-    window.addEventListener("wheel", function (event) {
-      if (event.ctrlKey || document.body.classList.contains("nav-open")) {
-        return;
-      }
-      event.preventDefault();
-      targetY = Math.max(0, Math.min(maxScroll(), targetY + event.deltaY));
-      if (!scrolling) {
-        scrolling = true;
-        window.requestAnimationFrame(smoothStep);
-      }
-    }, { passive: false });
-
-    window.addEventListener("scroll", function () {
-      if (fromWheel) {
-        return;
-      }
-      targetY = window.scrollY;
-      currentY = window.scrollY;
-    }, { passive: true });
   }
 })();

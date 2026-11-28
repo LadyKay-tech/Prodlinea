@@ -6,11 +6,11 @@
   <title>Page not found — Prodlinea</title>
   <meta name="description" content="That page is not on the Prodlinea site.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#16181B">
-  <link rel="icon" href="/assets/logo/prodlinea-mark-reversed-green.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F3D2E">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/assets/favicon-180.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
@@ -18,20 +18,16 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header is-solid">
+  <header class="site-header">
     <div class="wrap header-bar">
       <a class="brand" href="/">
-        <img class="logo-mark" src="/assets/logo/prodlinea-mark-reversed-green.svg" alt="" width="52" height="55">
-        <span class="brand-name">Prodlinea</span>
+        <img src="/assets/logo/logo-horizontal-offwhite.svg" alt="Prodlinea" width="104" height="40">
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary">
-        <ul>
-          <li><a href="/#how-it-works">How it works</a></li>
-          <li><a href="/#price">The price</a></li>
-          <li><a href="/#fits">What fits in 12 weeks</a></li>
-          <li><a class="nav-cta" data-booking href="/#contact">Book a consultation</a></li>
-        </ul>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#how">How it works</a>
+        <a href="/#price">Price</a>
+        <a href="/#fits">What fits</a>
+        <a class="text-link" data-booking href="/#contact">Book a consultation <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -46,21 +42,15 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <a class="footer-brand" href="/">
-        <img class="logo-mark" src="/assets/logo/prodlinea-mark-reversed-green.svg" alt="" width="52" height="55">
-        <span class="brand-name">Prodlinea</span>
+        <img src="/assets/logo/logo-stacked-tagline-offwhite.svg" alt="Prodlinea, product studio" width="160" height="158">
       </a>
-      <div class="footer-meta">
-        <nav class="footer-nav" aria-label="Footer">
-          <ul>
-            <li><a href="/#how-it-works">How it works</a></li>
-            <li><a href="/#price">The price</a></li>
-            <li><a href="/#fits">What fits in 12 weeks</a></li>
-            <li><a data-booking href="/#contact">Book a consultation</a></li>
-          </ul>
-        </nav>
-        <p class="social" data-social></p>
-        <p class="copyright">© <time id="copyright-year" datetime="2026">2026</time> Prodlinea</p>
-      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/#how">How it works</a>
+        <a href="/#price">Price</a>
+        <a href="/#fits">What fits</a>
+      </nav>
+      <p class="social" data-social></p>
+      <p class="copyright">© <time id="copyright-year" datetime="2026">2026</time> Prodlinea</p>
     </div>
   </footer>
   <script src="/js/config.js"></script>

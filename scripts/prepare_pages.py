@@ -42,6 +42,7 @@ COPY_FILES = [
 COPY_DIRS = ["css", "js", "assets"]
 
 ATTR_URL = re.compile(r"(\s(?:href|src|content)=[\"'])(/(?!/)[^\"']*)")
+SRCSET_URL = re.compile(r"(\ssrcset=[\"'])([^\"']*)")
 JSON_URL = re.compile(r'("(?:logo|src|start_url)":\s*")(/[^"]*)"')
 CONFIG_BASE = re.compile(r'(basePath\s*:\s*")[^"]*(")')
 
@@ -104,21 +105,32 @@ def rewrite_text(text: str, base_path: str, base_url: str) -> str:
     def json_repl(match: re.Match[str]) -> str:
         return match.group(1) + apply_base(match.group(2), base_path) + '"'
 
+    def srcset_repl(match: re.Match[str]) -> str:
+        parts = []
+        for part in match.group(2).split(","):
+            item = part.strip()
+            bits = item.split()
+            if bits and bits[0].startswith("/") and not bits[0].startswith("//"):
+                bits[0] = apply_base(bits[0], base_path)
+            parts.append(" ".join(bits))
+        return match.group(1) + ", ".join(parts)
+
     text = ATTR_URL.sub(attr_repl, text)
+    text = SRCSET_URL.sub(srcset_repl, text)
     text = JSON_URL.sub(json_repl, text)
     text = CONFIG_BASE.sub(lambda match: match.group(1) + base_path + match.group(2), text, count=1)
 
     if base_url:
         origin = base_url.rstrip("/")
-        logo = apply_base("/assets/logo/prodlinea-mark-full-colour.svg", base_path)
-        image = apply_base("/assets/og.png", base_path)
+        logo = apply_base("/assets/logo/logo-mark-offwhite.svg", base_path)
+        image = apply_base("/assets/og-image.png", base_path)
         home = apply_base("/", base_path)
         replacements = {
             f'rel="canonical" href="{home}"': f'rel="canonical" href="{origin}/"',
             f'property="og:url" content="{home}"': f'property="og:url" content="{origin}/"',
-            f'property="og:image" content="{image}"': f'property="og:image" content="{origin}/assets/og.png"',
-            f'name="twitter:image" content="{image}"': f'name="twitter:image" content="{origin}/assets/og.png"',
-            f'"logo": "{logo}"': f'"logo": "{origin}/assets/logo/prodlinea-mark-full-colour.svg"',
+            f'property="og:image" content="{image}"': f'property="og:image" content="{origin}/assets/og-image.png"',
+            f'name="twitter:image" content="{image}"': f'name="twitter:image" content="{origin}/assets/og-image.png"',
+            f'"logo": "{logo}"': f'"logo": "{origin}/assets/logo/logo-mark-offwhite.svg"',
         }
         for old, new in replacements.items():
             text = text.replace(old, new)

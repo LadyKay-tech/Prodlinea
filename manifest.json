@@ -3,8 +3,8 @@
   "short_name": "Prodlinea",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#16181B",
-  "theme_color": "#16181B",
+  "background_color": "#0F3D2E",
+  "theme_color": "#0F3D2E",
   "icons": [
     {
       "src": "/assets/favicon-32.png",
@@ -12,12 +12,12 @@
       "type": "image/png"
     },
     {
-      "src": "/assets/apple-touch-icon.png",
-      "sizes": "180x180",
+      "src": "/assets/favicon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/assets/favicon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
