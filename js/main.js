@@ -163,6 +163,7 @@
   var scrollTicking = false;
   function updateDeck() {
     document.querySelectorAll("[data-deck]").forEach(function (deck) {
+      if (deck.closest(".statement")) return;
       var items = deck.querySelectorAll(".deck-item");
       items.forEach(function (item, index) {
         var face = item.querySelector(".deck-face");
