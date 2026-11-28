@@ -52,19 +52,18 @@ The next deploy copies that file and publishes every URL at the domain root. No 
 | --- | --- |
 | Page copy | `index.html` and `404.html` |
 | Colours | The palette at the top of `css/styles.css` |
-| Contact email, booking link, speed figure, social links | `js/config.js` |
+| Contact email, booking link, social links | `js/config.js` |
 | Publishing path | `basePath` in `js/config.js`, or a `CNAME` file for a custom domain |
 | Logos | `assets/logo/` |
 
 ### Contact, booking and social links
 
-All of these live in `js/config.js`. Leave them empty until the real values exist. Do not invent an email address, a booking link, a speed figure, or a social URL.
+All of these live in `js/config.js`. Leave them empty until the real values exist. Do not invent an email address, a booking link, or a social URL.
 
 | Value | Empty behaviour |
 | --- | --- |
-| `bookingUrl` | **Book a discovery call** and **Pitch us your startup** fall through to the email, then to the contact section |
-| `contactEmail` | When `bookingUrl` is empty and this is a valid address, those links become `mailto` links and the address is shown. While it is empty, the contact section says “Email details coming soon.” |
-| `speedFigure` | **TODO.** Founder-approved speed figure. The public line has no number until this is set |
+| `bookingUrl` | **Book a call** falls through to `contactEmail`, then to the closing section |
+| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a call** becomes a mailto link |
 | `xUrl` | The X link is hidden |
 | `linkedinUrl` | The footer says “LinkedIn coming soon” |
 
@@ -112,7 +111,6 @@ The name in prose is always written “Prodlinea”: one word, capital P.
 ## TODOs
 
 - Set `contactEmail` and `bookingUrl` in `js/config.js` when they are confirmed.
-- Set `speedFigure` only when the Founder approves a figure. Do not invent one.
 - Set `xUrl` and `linkedinUrl` only when the profiles exist.
 - When a custom domain is confirmed, add a `CNAME` file and nothing else. Do not add it before then.
 - After the first merge, set GitHub Pages to deploy from GitHub Actions.

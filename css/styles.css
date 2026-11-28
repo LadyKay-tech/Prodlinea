@@ -1,7 +1,6 @@
 /* Prodlinea
-   Ink #16181B is the page. Deep green #0F3D2E and off-white #F1EDE4 are accents.
-   Sage #9AA6A0 is muted text. Do not add other colours.
-   Reversed logo files sit on #0F3D2E so the fold gradient is unchanged.
+   Ink #16181B is the page. The hero sits on black. Deep green and off-white are accents.
+   Sage #9AA6A0 is muted text. The mark tile uses the supplied reversed file, whose field is green.
 */
 
 @font-face {
@@ -20,7 +19,7 @@
   --font: "Outfit", "Inter", system-ui, sans-serif;
   --wrap: 1180px;
   --gutter: 1.25rem;
-  --header: 5.5rem;
+  --header: 4.75rem;
   color-scheme: dark;
 }
 
@@ -32,7 +31,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -65,14 +64,12 @@ img {
 
 p,
 h1,
-h2,
-h3 {
+h2 {
   margin: 0;
 }
 
 h1,
-h2,
-h3 {
+h2 {
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 0.98;
@@ -80,19 +77,13 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.85rem, 0.6rem + 7.2vw, 7.25rem);
-  max-width: 11em;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.2rem, 1rem + 7vw, 7.25rem);
+  max-width: 12em;
 }
 
 h2 {
-  font-size: clamp(2.1rem, 1rem + 3.4vw, 4rem);
-  max-width: 16ch;
-}
-
-h3 {
-  font-size: clamp(1.45rem, 1.1rem + 1vw, 2rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 1rem + 3.2vw, 3.75rem);
+  max-width: 18em;
 }
 
 a {
@@ -152,33 +143,27 @@ a {
   margin-inline: auto;
 }
 
-.eyebrow {
-  margin: 0 0 1rem;
+.lede,
+.intro,
+.stages p,
+.fits-copy p {
   color: var(--sage);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 
-.lede {
-  max-width: 36rem;
-  color: var(--sage);
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);
-  line-height: 1.4;
+.lede,
+.intro {
+  max-width: 40rem;
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  line-height: 1.45;
 }
 
 .section {
-  padding: clamp(4.5rem, 9vw, 8rem) 0;
+  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
 }
 
 [hidden] {
   display: none !important;
 }
-
-/* Header. Transparent over the black hero; ink with a hairline once the page moves.
-   The reversed mark is the only supplied dark-ground file, and its field is green,
-   so it sits as a small tile. The off-white-on-ink fold was not supplied as an SVG. */
 
 .site-header {
   position: sticky;
@@ -199,7 +184,6 @@ a {
   justify-content: space-between;
   gap: 1rem;
   min-height: var(--header);
-  padding-block: 0.35rem;
 }
 
 .brand,
@@ -244,7 +228,8 @@ a {
   color: var(--green);
 }
 
-.site-nav ul {
+.site-nav ul,
+.footer-nav ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -254,7 +239,10 @@ a {
   padding: 0;
 }
 
-.site-nav a {
+.site-nav a,
+.footer-nav a,
+.social a,
+.home-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -263,49 +251,20 @@ a {
   text-decoration: none;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.footer-nav a:hover,
+.social a:hover,
+.home-link:hover {
   color: var(--sage);
 }
 
-.nav-cta {
-  padding: 0 0.9rem;
-  background: var(--green);
-  color: var(--offwhite) !important;
-}
-
-.nav-cta:hover {
-  background: var(--offwhite);
-  color: var(--green) !important;
-}
-
-/* Hero */
-
-.hero {
-  background: #000;
-  min-height: calc(100svh - var(--header));
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(3rem, 8vw, 6rem) 0;
-}
-
-.hero .lede {
-  margin-top: 1.5rem;
-}
-
-.actions,
-.section-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
-}
-
+.nav-cta,
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0.75rem 1.2rem;
+  padding: 0.75rem 1.15rem;
   background: var(--green);
   color: var(--offwhite);
   border: 1.5px solid var(--green);
@@ -315,215 +274,82 @@ a {
   cursor: pointer;
 }
 
+.nav-cta:hover,
 .button:hover {
   background: var(--offwhite);
   color: var(--green);
   border-color: var(--offwhite);
 }
 
-.button-ghost {
-  background: transparent;
-  color: var(--offwhite);
-  border-color: var(--sage);
-}
-
-.button-ghost:hover {
-  background: transparent;
-  color: var(--offwhite);
-  border-color: var(--offwhite);
-}
-
-/* Offers */
-
-.offer-list {
-  margin-top: clamp(2rem, 5vw, 3.5rem);
-  display: grid;
-  gap: 0;
-}
-
-.offer {
+.hero {
+  background: #000;
+  min-height: calc(100svh - var(--header));
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.hero .lede,
+.actions {
+  margin-top: 1.5rem;
+}
+
+.stages {
+  list-style: none;
+  margin: clamp(2.25rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+}
+
+.stages li {
+  display: grid;
   gap: 0.85rem;
-  min-height: 16rem;
-  padding: 1.5rem 0 1.75rem;
+  padding: 1.6rem 0;
   border-top: 1px solid var(--sage);
 }
 
-.offer .num {
+.stages li:last-child {
+  border-bottom: 1px solid var(--sage);
+}
+
+.num {
   color: var(--offwhite);
-  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  font-size: 1.5rem;
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 0.9;
+  line-height: 1;
 }
 
-.offer p {
-  color: var(--sage);
-  max-width: 22rem;
-}
-
-.offer h3 {
-  margin-top: 0;
-  align-self: start;
-}
-
-.text-link {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--offwhite);
+.price {
+  margin-top: 2rem;
+  max-width: 40rem;
+  font-size: clamp(1.2rem, 1rem + 0.5vw, 1.5rem);
   font-weight: 500;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0 1px;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
-.text-link:hover,
-.offer:hover .text-link {
-  background-size: 100% 1px;
-}
-
-.offer:hover h3 {
-  color: var(--offwhite);
-}
-
-/* Process */
-
-.process {
-  --draw: 0;
-  position: relative;
-  list-style: none;
-  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
-  padding: 0;
+.fits {
   display: grid;
   gap: 1.5rem;
 }
 
-.process::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 2px;
-  background: var(--green);
-  transform: scaleY(var(--draw));
-  transform-origin: top;
-  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.process li {
-  position: relative;
-  display: grid;
-  gap: 0.35rem;
-  padding-left: 1.5rem;
-  opacity: 0.4;
-  transform: translateY(0.75rem);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: calc(var(--step, 0) * 90ms);
-}
-
-.process li:nth-child(1) { --step: 1; }
-.process li:nth-child(2) { --step: 2; }
-.process li:nth-child(3) { --step: 3; }
-.process li:nth-child(4) { --step: 4; }
-.process li:nth-child(5) { --step: 5; }
-
-.process.is-inview {
-  --draw: 1;
-}
-
-.process.is-inview li,
-.no-js .process li {
-  opacity: 1;
-  transform: none;
-}
-
-.no-js .process {
-  --draw: 1;
-}
-
-.process .num {
-  color: var(--sage);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-}
-
-.process p {
-  max-width: 28rem;
-  color: var(--sage);
-}
-
-.process li:hover p {
-  color: var(--offwhite);
-}
-
-.speed {
-  margin-top: 2.5rem;
-  max-width: 36rem;
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.7rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-}
-
-/* Why */
-
-.why-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.fits-copy {
   display: grid;
   gap: 1.25rem;
+  max-width: 42rem;
 }
-
-.why-list li {
-  padding-top: 1rem;
-  border-top: 1px solid var(--sage);
-  font-size: clamp(1.35rem, 1rem + 1vw, 1.85rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-/* Contact */
 
 .contact {
-  min-height: 78vh;
+  min-height: 70vh;
   display: flex;
   align-items: flex-end;
   padding-bottom: clamp(4rem, 10vw, 7rem);
 }
 
 .contact h2 {
-  font-size: clamp(3.2rem, 1rem + 6vw, 6.75rem);
-  max-width: 9em;
+  font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem);
+  max-width: 16em;
 }
-
-.contact .lede {
-  margin-top: 1.25rem;
-}
-
-.contact .button {
-  margin-top: 2rem;
-}
-
-.contact-note {
-  margin-top: 1.25rem;
-  color: var(--sage);
-}
-
-.contact-note a {
-  color: var(--offwhite);
-  font-weight: 500;
-}
-
-/* Footer stays on ink. The mark tile is the same small green accent as the header. */
 
 .site-footer {
   background: var(--ink);
@@ -535,59 +361,32 @@ a {
 .footer-grid {
   display: grid;
   gap: 2rem;
-  align-items: end;
-}
-
-.footer-brand {
-  align-self: start;
-}
-
-.footer-role,
-.copyright,
-.social {
-  margin-top: 0.4rem;
-  color: var(--sage);
+  align-items: start;
 }
 
 .footer-nav ul {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-}
-
-.footer-nav a,
-.social a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--offwhite);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.footer-nav a:hover,
-.social a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+  margin-bottom: 0.5rem;
 }
 
 .social {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.25rem;
-  align-items: center;
+  margin: 0.35rem 0 0;
+  color: var(--sage);
 }
 
-.social span {
+.social span,
+.copyright {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  color: var(--sage);
 }
 
-/* Not found */
+.copyright {
+  margin: 0;
+}
 
 .not-found {
   padding: clamp(4.5rem, 12vw, 8rem) 0;
@@ -607,12 +406,6 @@ a {
   color: var(--sage);
 }
 
-.not-found .button {
-  margin-top: 1.75rem;
-}
-
-/* Motion */
-
 @media (prefers-reduced-motion: no-preference) {
   .js .reveal {
     opacity: 0;
@@ -626,10 +419,6 @@ a {
   }
 }
 
-.kinetic .line {
-  display: block;
-}
-
 @media (min-width: 720px) {
   .footer-grid {
     grid-template-columns: auto 1fr;
@@ -638,10 +427,15 @@ a {
 }
 
 @media (min-width: 800px) {
-  .why-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: clamp(2rem, 5vw, 5rem);
+  .fits {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .stages li {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1.5rem;
     align-items: start;
   }
 }
@@ -679,7 +473,7 @@ a {
   }
 
   .js .site-nav a {
-    font-size: 1.35rem;
+    font-size: 1.25rem;
   }
 
   .js .nav-cta {
@@ -700,61 +494,9 @@ a {
   }
 }
 
-@media (min-width: 960px) {
-  .offer-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: auto auto auto auto;
-    column-gap: 2rem;
-  }
-
-  .offer {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 4;
-    min-height: 0;
-    padding-right: 1.5rem;
-    align-content: start;
-  }
-
-  .offer h3,
-  .offer p,
-  .offer .text-link {
-    align-self: start;
-  }
-
-  .process {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.25rem;
-    padding-top: 1.5rem;
-  }
-
-  .process::before {
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-    transform: scaleX(var(--draw));
-    transform-origin: left center;
-  }
-
-  .process li {
-    padding-left: 0;
-    padding-top: 1.25rem;
-  }
-}
-
 @media (max-width: 380px) {
-  .actions,
-  .section-cta,
-  .contact .button {
-    display: grid;
-  }
-
   .actions .button,
-  .section-cta .button,
-  .contact .button {
+  .nav-cta {
     width: 100%;
   }
 }
@@ -765,30 +507,11 @@ a {
   .nav-cta {
     border: 1px solid ButtonText;
   }
-
-  .logo-mark {
-    background: transparent;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .process,
-  .process li,
-  .offer {
-    transition: none;
-  }
-
-  .process {
-    --draw: 1;
-  }
-
-  .process li {
-    opacity: 1;
-    transform: none;
   }
 
   *,
