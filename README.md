@@ -1,6 +1,6 @@
 # Prodlinea
 
-The public marketing site for Prodlinea, a product studio.
+The public marketing site for Prodlinea, a design studio that designs for commercial outcomes.
 
 The site is one static page, plus a not-found page. It is plain HTML, CSS and JavaScript, with no server and no third-party scripts. Outfit is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`).
 
