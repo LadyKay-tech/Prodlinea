@@ -2,13 +2,13 @@
  * Prodlinea site configuration.
  *
  * contactEmail
- *   TODO: Confirmed Prodlinea contact address. Do not invent one.
- *   When this is a valid address, Book a consultation is a mailto link.
- *   When it is empty, Book a consultation opens https://x.com/Prodlinea
- *   in a new tab.
+ *   Prodlinea enquiries go to theprodlinea@gmail.com for now.
+ *   When bookingUrl is empty, Book a Number Review is a mailto link to this
+ *   address with "Number Review" as the subject.
  *
  * bookingUrl
- *   Kept for a future booking page. The button does not use it yet.
+ *   A booking page, when there is one. When it is set, Book a Number Review
+ *   opens it in a new tab instead of the email.
  *
  * xUrl
  *   Prodlinea profile on X. https://x.com/Prodlinea.
@@ -23,8 +23,8 @@
  *   at prodlinea.com. Do not set this to a project path such as /Prodlinea.
  */
 window.PRODLINEA_CONFIG = {
-  contactEmail: "",
-  bookingUrl: "https://x.com/Prodlinea",
+  contactEmail: "theprodlinea@gmail.com",
+  bookingUrl: "",
   xUrl: "https://x.com/Prodlinea",
   linkedinUrl: "",
   basePath: "/"

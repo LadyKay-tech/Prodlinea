@@ -1,8 +1,8 @@
 # Prodlinea
 
-The public marketing site for Prodlinea, a design studio that designs for commercial outcomes.
+The public marketing site for Prodlinea, a product studio that designs, builds and ships apps and websites.
 
-The site is one static page, plus a not-found page. It is plain HTML, CSS and JavaScript, with no server and no third-party scripts. Outfit is self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`).
+The site is one static page, plus a not-found page. It is plain HTML, CSS and JavaScript, with no server and no third-party scripts. Headings and body use Prodlinea Text, our own typeface from the Prodlea kit (`assets/fonts/ProdlineaText-Regular.ttf`). Outfit, self-hosted under the SIL Open Font License (`assets/fonts/OFL.txt`), fills in the few glyphs Prodlinea Text does not draw yet.
 
 ## Local preview
 
@@ -47,9 +47,9 @@ All of these live in `js/config.js`. Leave them empty until the real values exis
 
 | Value | Empty behaviour |
 | --- | --- |
-| `bookingUrl` | **Book a consultation** falls through to `contactEmail`, then to the closing section |
-| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a consultation** becomes a mailto link |
-| `xUrl` | The X link is hidden |
+| `bookingUrl` | **Book a Number Review** falls through to `contactEmail`, then to the closing section |
+| `contactEmail` | When `bookingUrl` is empty and this is a valid address, **Book a Number Review** becomes a mailto link with the subject "Number Review". Set to `theprodlinea@gmail.com` |
+| `xUrl` | Kept for reference. The footer links to X directly |
 | `linkedinUrl` | The LinkedIn link is omitted |
 
 ### Colours
@@ -64,7 +64,7 @@ Use only these values:
 | Ink | `#16181B` |
 | Tagline grey (secondary text on off-white) | `#5A5F64` |
 
-The page background is Ink. The hero statement sits on black (`#000000`); that black is not used anywhere else. Deep green and off-white are accents. Sage Grey is muted text on ink, black and green. It is too light for body text on off-white. Tagline grey `#5A5F64` is the secondary text colour when type sits on off-white.
+The page background is Off-white. The work section sits on Ink and the closing offer on Prodlinea Green. Buttons are green on off-white, and off-white on green. Sage Grey is muted text on ink and green. It is too light for body text on off-white. Tagline grey `#5A5F64` is the secondary text colour on off-white.
 
 ### Logos
 
@@ -82,22 +82,28 @@ The files in `assets/logo/` are the official lock-ups. Use them as supplied. Do 
 | `logo-stacked-tagline-offwhite.svg` | Footer. Transparent, off-white, with the product-studio line. Shown at 160px wide. |
 | `logo-mark-offwhite.svg` | Transparent off-white mark. |
 
-The page uses the transparent off-white files. Do not put the green-field SVGs on the green page. Favicons and `assets/og-image.png` are the supplied set. JetBrains Mono (OFL, `assets/fonts/JetBrainsMono-OFL.txt`) is used for labels.
+The page uses `prodlinea-horizontal-full-colour.svg` on off-white in the header and footer. Do not put the green-field SVGs on the green section. Favicons and `assets/og-image.png` are the supplied set.
 
 Clear space is already built into each file. Keep that space around the logo.
 
 ### Type
 
-Headings and body text use Outfit, with this fallback stack:
+Headings and body text use Prodlinea Text, with this fallback stack:
 
 ```css
-font-family: "Outfit", "Inter", system-ui, sans-serif;
+font-family: "Prodlinea Text", "Outfit", "Inter", system-ui, sans-serif;
 ```
+
+Prodlinea Text has one weight, so hierarchy comes from size and colour, not bold.
+
+### Proof on the page
+
+Every screen on the page is a real product screen. Shredule's screens come from getshredule.com (`assets/work/shredule/`). Do not add drawn mockups, invented clients, logos, quotes or figures. `index.html` has commented `SLOT` markers where real material goes: a measured Shredule result, Notifriend screens, a Reinmath case once the redesign exists and the client agrees, a Hairpily case, and a client logo strip and quotes from named clients who agree.
 
 The name in prose is always written “Prodlinea”: one word, capital P.
 
 ## TODOs
 
-- Set `contactEmail` and `bookingUrl` in `js/config.js` when they are confirmed.
+- Set `bookingUrl` in `js/config.js` if a booking page is added.
 - Set `xUrl` and `linkedinUrl` only when the profiles exist.
 - After the first merge, set GitHub Pages to deploy from GitHub Actions. The custom domain file is `CNAME` (`prodlinea.com`).
